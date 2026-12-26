@@ -1,31 +1,46 @@
 <p align="center">
-<a href="https://packagist.org/packages/evolution-cms/evo-ai"><img src="https://img.shields.io/packagist/dt/evolution-cms/evo-ai" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/evolution-cms/evo-ai"><img src="https://img.shields.io/packagist/v/evolution-cms/evo-ai" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/evolution-cms/eai"><img src="https://img.shields.io/packagist/dt/evolution-cms/eai" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/evolution-cms/eai"><img src="https://img.shields.io/packagist/v/evolution-cms/eai" alt="Latest Stable Version"></a>
 <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
-# evo-ai for Evolution CMS
+# eAI for Evolution CMS
 
-evo-ai is an Evolution CMS library that integrates Laravel AI SDK capabilities into Evolution-based projects. It provides Evo‑native config publishing, minimal shims for missing `Illuminate\Foundation` classes, and an sTask‑first queue bridge.
+eAI is the official optional Evolution CMS integration module for the Laravel AI SDK, with sTask worker widgets for interactive prompts and test runs. It provides Evo‑native config publishing, minimal shims for missing `Illuminate\Foundation` classes, and an sTask‑first queue bridge.
 
 If you only need a quick start and examples, use this README. For full details see `DOCS.md` (EN) or `DOCS.uk.md` (UA).
 
 ## Requirements
-- Evolution CMS 3.5+
+- Evolution CMS 3.5.2+
 - PHP 8.3+
 - Composer 2.2+
 
-Optional:
-- sTask for async tasks (package constraint: `^1.0`)
+- sTask 1.x or 2.x (Composer requires `^1.0 || ^2.0`)
 
 ## Quick Start
 From your Evo `core` directory:
 
 ```bash
 cd core
-php artisan package:installrequire evolution-cms/evo-ai "*"
+php artisan package:installrequire evolution-cms/eai "dev-main"
 php artisan migrate
 ```
+
+### Upgrade from evo-ai
+
+The Composer package is now `evolution-cms/eai`. Sites using the previous `evolution-cms/evo-ai` name should replace the requirement, rather than install both packages. Back up the custom Composer manifest and lock file first.
+
+On Evolution CMS builds whose `package:installrequire --help` lists `--replace`:
+
+```bash
+cd core
+php artisan package:installrequire evolution-cms/eai "dev-main" --replace=evolution-cms/evo-ai
+php artisan migrate
+```
+
+On earlier builds, change the existing requirement in `core/custom/composer.json` from `evolution-cms/evo-ai` to `evolution-cms/eai` and run a scoped Composer update. Do not uninstall the module or delete its database records. Only the package identity changes: the `EvolutionCMS\evoAi` namespace, provider alias, configuration paths, migration, worker identifiers and existing AI data remain unchanged.
+
+### Publish and test
 
 Publish configs and stubs (optional, auto‑publish is enabled):
 

@@ -1,12 +1,12 @@
 <p align="center">
-<a href="https://packagist.org/packages/evolution-cms/evo-ai"><img src="https://img.shields.io/packagist/dt/evolution-cms/evo-ai" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/evolution-cms/evo-ai"><img src="https://img.shields.io/packagist/v/evolution-cms/evo-ai" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/evolution-cms/eai"><img src="https://img.shields.io/packagist/dt/evolution-cms/eai" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/evolution-cms/eai"><img src="https://img.shields.io/packagist/v/evolution-cms/eai" alt="Latest Stable Version"></a>
 <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
-# evo-ai для Evolution CMS
+# eAI для Evolution CMS
 
-evo-ai — це бібліотека Evolution CMS, що інтегрує можливості Laravel AI SDK в Evolution-based проєкти. Пакет додає Evo‑native publish конфігів, мінімальні shims для відсутніх `Illuminate\Foundation` класів і sTask‑first черги.
+eAI — офіційний опційний модуль інтеграції Laravel AI SDK для Evolution CMS із віджетами sTask для інтерактивних промптів і тестових запусків. Пакет додає Evo‑native publish конфігів, мінімальні shims для відсутніх `Illuminate\Foundation` класів і sTask‑first черги.
 
 Якщо потрібен швидкий старт і приклади — використовуйте цей README. Повні деталі дивись у `DOCS.uk.md` (UA) або `DOCS.md` (EN).
 
@@ -14,18 +14,32 @@ evo-ai — це бібліотека Evolution CMS, що інтегрує мож
 - Evolution CMS 3.5.2+
 - PHP 8.3+
 - Composer 2.2+
-
-Опційно:
-- sTask для асинхронних задач (constraint пакета: `^1.0`)
+- sTask 1.x або 2.x (вимога Composer: `^1.0 || ^2.0`)
 
 ## Швидкий старт
 З директорії `core`:
 
 ```bash
 cd core
-php artisan package:installrequire evolution-cms/evo-ai "*"
+php artisan package:installrequire evolution-cms/eai "dev-main"
 php artisan migrate
 ```
+
+### Оновлення з evo-ai
+
+Нова назва Composer-пакета — `evolution-cms/eai`. Для вже встановленого `evolution-cms/evo-ai` заміни вимогу, не встановлюй обидва пакети одночасно. Спочатку збережи резервні копії custom Composer manifest та lock-файла.
+
+У збірках Evolution CMS, де `package:installrequire --help` показує опцію `--replace`:
+
+```bash
+cd core
+php artisan package:installrequire evolution-cms/eai "dev-main" --replace=evolution-cms/evo-ai
+php artisan migrate
+```
+
+У попередніх збірках зміни чинну вимогу в `core/custom/composer.json` з `evolution-cms/evo-ai` на `evolution-cms/eai` та виконай обмежене оновлення Composer. Не видаляй модуль і його дані з БД. Змінюється лише назва пакета: namespace `EvolutionCMS\evoAi`, alias провайдера, шляхи конфігів, міграція, ідентифікатори воркерів та існуючі AI-дані зберігаються.
+
+### Публікація конфігів і тестування
 
 Publish конфігів і stubs (опційно, авто‑publish увімкнений):
 

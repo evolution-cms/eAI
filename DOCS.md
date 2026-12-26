@@ -1,9 +1,9 @@
-# DOCS — evo-ai (Evolution CMS + Laravel AI SDK)
+# DOCS — eAI (Evolution CMS + Laravel AI SDK)
 
-This document is the detailed, structured guide for integrating Laravel AI SDK into Evolution CMS using the evo-ai package. It expands on the README with deeper configuration and operational details.
+This document is the detailed, structured guide for integrating Laravel AI SDK into Evolution CMS using the eAI package. It expands on the README with deeper configuration and operational details.
 
 ## 1) Overview
-- evo-ai is a thin Evo‑native wrapper around `laravel/ai`.
+- eAI is a thin Evo‑native wrapper around `laravel/ai`.
 - No `illuminate/foundation` is required; minimal shims are provided for SDK compatibility.
 - sTask is the primary queue backend; `sync` is a fallback.
 - AI actions run under a dedicated **AI** manager role (service account), not by end‑users.
@@ -13,14 +13,15 @@ This document is the detailed, structured guide for integrating Laravel AI SDK i
 - PHP 8.3+
 - Composer 2.2+
 
-Optional:
-- sTask for async execution (package constraint: `^1.0`)
+- sTask 1.x or 2.x (Composer requirement: `^1.0 || ^2.0`)
 
 ## 3) Install
 ```bash
 cd core
-php artisan package:installrequire evolution-cms/evo-ai "*"
+php artisan package:installrequire evolution-cms/eai "dev-main"
 ```
+
+For existing `evolution-cms/evo-ai` installs, see the [upgrade instructions](README.md#upgrade-from-evo-ai).
 
 ## 4) Publish & Migrate
 Auto‑publish is enabled, but you may force it:

@@ -1,6 +1,6 @@
 {
-  "name": "evolution-cms/evo-ai",
-  "description": "Evolution CMS library that integrates Laravel AI SDK capabilities into Evolution-based projects",
+  "name": "evolution-cms/eai",
+  "description": "Official AI integration module for Evolution CMS, powered by the Laravel AI SDK and sTask",
   "license": "MIT",
   "type": "evolutioncms-plugin",
   "keywords": [
@@ -16,6 +16,9 @@
     "evolution-cms/evolution": "^3.5.2",
     "laravel/ai": "^0.4.4",
     "seiger/stask": "^1.0 || ^2.0"
+  },
+  "replace": {
+    "evolution-cms/evo-ai": "self.version"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
